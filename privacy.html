@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원신 둘기맵스 개인정보처리방침</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { --bg: #1d2129; --text: #e6e9ef; --muted: #9aa3b2; --accent: #4f8cff; --border: #323947; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Malgun Gothic', 'Segoe UI', system-ui, sans-serif; line-height: 1.75; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
+    h1 { font-size: 26px; margin: 0 0 4px; }
+    .sub { margin: 0; color: var(--muted); }
+    h2 { margin-top: 32px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-size: 14px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>개인정보처리방침</h1>
+  <p class="sub">원신 둘기맵스 · 시행일 2026년 12월 2일</p>
+
+  <h2>요약</h2>
+  <p>
+    원신 둘기맵스(이하 "앱")는 운영자가 관리하는 서버가 없습니다. 앱이 다루는 정보는 회원의 PC와
+    회원 본인의 Google Drive에만 저장되며, 운영자나 제3자에게 전송되지 않습니다.
+  </p>
+
+  <h2>앱이 다루는 정보</h2>
+  <table>
+    <tr><th>정보</th><th>저장 위치</th><th>용도</th></tr>
+    <tr><td>수집 기록, 항목 세트, 앱 설정</td><td>회원의 PC (Windows AppData 폴더)</td><td>앱 기능 제공</td></tr>
+    <tr><td>위 정보의 백업 (선택)</td><td>회원 본인의 Google Drive 앱 데이터 폴더</td><td>다른 PC에서 불러오기, 복구</td></tr>
+    <tr><td>Google 계정 이메일 주소 (선택)</td><td>회원의 PC</td><td>어떤 계정에 백업하는지 앱 화면에 표시</td></tr>
+    <tr><td>Google 로그인 갱신 토큰 (선택)</td><td>회원의 PC (Windows 계정 단위로 암호화)</td><td>다시 로그인하지 않고 백업</td></tr>
+  </table>
+
+  <h2>Google 사용자 데이터</h2>
+  <p>Google Drive 백업을 켜면 앱은 다음 권한만 요청합니다.</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/drive.appdata</code>: Drive 안에서 이 앱만 쓰는 숨김 폴더를 읽고 씁니다. 회원의 다른 Drive 파일과 폴더는 볼 수도, 바꿀 수도 없습니다.</li>
+    <li><code>openid</code>, <code>email</code>: 연결된 Google 계정의 이메일 주소를 앱 화면에 표시합니다.</li>
+  </ul>
+  <p>
+    이 정보는 위 용도로만 쓰며, 판매하거나 광고에 쓰거나 다른 사람에게 넘기지 않습니다.
+    사람이 직접 읽지 않으며, 앱과 Google 사이에서만 오갑니다.
+    앱이 Google API에서 받은 정보를 사용하고 다른 앱으로 전송하는 방식은
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>의
+    제한적 사용(Limited Use) 요건을 따릅니다.
+  </p>
+
+  <h2>원본 사이트의 위치 정보</h2>
+  <p>
+    지도와 위치 정보는 앱이 게임닷 원신 맵스(gamedot.org)에서 직접 받아 회원의 PC에 저장합니다.
+    이때 회원의 개인정보는 보내지 않습니다.
+  </p>
+
+  <h2>보관과 삭제</h2>
+  <ul>
+    <li>앱 안의 <b>Drive 백업 → ⋯ → 연결 끊기</b>를 누르면 Google 접근 권한을 해제하고, PC에 저장된 토큰과 이메일을 지웁니다.</li>
+    <li>Google 계정의 <a href="https://myaccount.google.com/connections">서드파티 연결</a>에서도 언제든 접근 권한을 해제할 수 있습니다.</li>
+    <li>Drive에 남은 백업은 Google Drive 설정의 <b>앱 관리</b>에서 "숨겨진 앱 데이터 삭제"로 지울 수 있습니다.</li>
+    <li>PC의 기록은 앱을 지우거나 <code>%APPDATA%\com.pigeon.gimaps</code> 폴더를 지우면 사라집니다.</li>
+  </ul>
+
+  <h2>문의</h2>
+  <p>운영자에게 연락해 주세요: lywram@gmail.com</p>
+
+  <p><a href="index.html">← 원신 둘기맵스 홈</a></p>
+</main>
+</body>
+</html>
