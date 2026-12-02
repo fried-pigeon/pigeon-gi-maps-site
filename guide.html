@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원신 둘기맵스 사용 안내</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { --bg: #1d2129; --text: #e6e9ef; --muted: #9aa3b2; --accent: #4f8cff; --border: #323947; --code-bg: #272c36; --warn: #ffcf66; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Malgun Gothic', 'Segoe UI', system-ui, sans-serif; line-height: 1.75; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
+    h1 { font-size: 26px; margin: 0 0 4px; }
+    .sub { margin: 0; color: var(--muted); }
+    h2 { margin-top: 36px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { margin: 24px 0 4px; font-size: 16px; }
+    a { color: var(--accent); }
+    b { color: #fff; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 14px; word-break: break-all; }
+    pre { background: var(--code-bg); padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 14px; }
+    .warn { border-left: 3px solid var(--warn); padding: 4px 12px; background: rgba(255, 207, 102, 0.06); }
+    nav ol { padding-left: 20px; }
+    .note { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>사용 안내</h1>
+  <p class="sub">원신 둘기맵스 · Windows 10/11 · <a href="index.html">홈</a></p>
+
+  <nav>
+    <ol>
+      <li><a href="#install">설치</a></li>
+      <li><a href="#start">처음 사용하기</a></li>
+      <li><a href="#collect">수집 기록</a></li>
+      <li><a href="#float">게임 방해 없이 띄우기</a></li>
+      <li><a href="#backup">Google Drive 백업</a></li>
+      <li><a href="#update">업데이트와 삭제</a></li>
+      <li><a href="#trouble">문제 해결</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="install">1. 설치</h2>
+  <p>운영자에게 받은 <code>원신 둘기맵스_버전_x64-setup.exe</code>를 실행합니다. 관리자 권한은 필요하지 않으며, 현재 사용 중인 Windows 계정에만 설치됩니다.</p>
+
+  <h3>"Windows의 PC 보호" 창이 표시되는 경우</h3>
+  <p>
+    이 앱은 회사 명의의 <b>코드 서명</b>이 없는 개인 제작 도구이므로, 처음 실행할 때 Windows가 경고를 표시합니다.
+    <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 설치가 진행됩니다.
+  </p>
+  <p class="warn">
+    운영자에게 직접 받지 않은 파일은 실행하지 마십시오. 이 경고를 넘기는 것은 파일을 만든 사람을 신뢰한다는 의미입니다.
+  </p>
+
+  <h3>받은 파일 확인 (선택)</h3>
+  <p>운영자가 함께 알려 드린 SHA-256 값이 아래 명령의 결과와 같다면, 받는 과정에서 파일이 바뀌지 않은 것입니다. 받은 파일이 있는 폴더에서 PowerShell을 열고 실행하십시오.</p>
+  <pre>Get-FileHash ".\원신 둘기맵스_*_x64-setup.exe" -Algorithm SHA256</pre>
+
+  <h3>백신 프로그램이 차단하는 경우</h3>
+  <p>
+    서명이 없는 새 프로그램은 백신 프로그램이 의심할 수 있습니다. 위 방법으로 파일을 확인하셨다면, 해당 백신 프로그램에서 이 파일만 예외로 허용하십시오.
+    백신 프로그램 자체를 끄지는 마십시오. 차단된 이름과 메시지를 운영자에게 알려 주시면 확인하겠습니다.
+  </p>
+  <p class="note">Microsoft Edge WebView2가 설치되어 있지 않으면 설치 과정에서 인터넷으로 받아 함께 설치합니다. Windows 11과 최신 Windows 10에는 이미 포함되어 있습니다.</p>
+
+  <h2 id="start">2. 처음 사용하기</h2>
+  <ul>
+    <li>처음 실행하면 게임닷 원신 맵스에서 항목 목록을 받아 옵니다. 지도 타일과 위치 정보는 필요한 만큼 받아 PC에 저장해 두고 다시 사용합니다.</li>
+    <li>왼쪽 목록이나 <b>항목 검색</b>에서 항목을 켜면 지도에 위치가 표시됩니다. 검색은 초성(<code>ㅈㅅㄱㄱ</code>)으로도 할 수 있으며, 한/영 전환 없이 입력한 영문(<code>wlatmdrhrl</code> → 짐승고기)도 인식합니다.</li>
+    <li>자주 함께 켜는 항목은 <b>켜진 항목 저장</b>으로 <b>항목 세트</b>를 만들어 두면 한 번에 켤 수 있습니다.</li>
+    <li>지도 오른쪽 위에서 지상 지도와 지하 지도를 전환할 수 있습니다. 다른 층의 위치는 흐리게 표시됩니다.</li>
+    <li>위치를 누르면 설명과 사진이 표시됩니다. 사진을 누르면 크게 볼 수 있습니다.</li>
+    <li>왼쪽 패널의 오른쪽 경계를 끌어 패널 너비를 조절할 수 있습니다.</li>
+  </ul>
+
+  <h2 id="collect">3. 수집 기록</h2>
+  <ul>
+    <li>위치를 누른 뒤 <b>수집 완료</b>를 누르거나 위치를 <b>우클릭</b>하면 수집 완료로 표시됩니다. 취소하려면 위치를 누른 뒤 <b>수집 취소</b>를 누르십시오.</li>
+    <li>잘못 표시한 경우에는 화면에 나타나는 알림의 <b>되돌리기</b>나 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌릴 수 있습니다. 패널 아래의 <b>최근 변경</b>에서도 되돌릴 수 있습니다.</li>
+    <li>다시 생기는 항목(민트, 짐승고기 등)은 다시 생기는 시각이 지나면 수집 표시가 자동으로 해제됩니다. 보물상자처럼 한 번만 얻을 수 있는 항목은 표시가 계속 유지됩니다.</li>
+    <li>수집한 위치는 <b>흐리게</b> 표시하거나 <b>숨기기</b>로 감출 수 있습니다.</li>
+    <li>항목 줄에 마우스를 올리면 나타나는 <b>기록 지우기</b>로 해당 항목의 수집 기록을 한 번에 지울 수 있습니다.</li>
+    <li>수집 기록은 이 PC에만 저장됩니다. 다른 PC에서도 사용하려면 <a href="#backup">백업</a>을 이용하십시오.</li>
+  </ul>
+
+  <h2 id="float">4. 게임 방해 없이 띄우기</h2>
+  <p>
+    앱 창을 원신 화면 위에 계속 띄워 두되, 앱을 눌러도 게임의 키보드 조작을 가져가지 않도록 합니다. 모니터 하나로 사용할 때 유용합니다.
+    검색창에 글자를 입력하는 동안에만 앱이 입력을 받고, 입력이 끝나면 게임으로 돌려줍니다.
+  </p>
+  <ul>
+    <li><b>자동</b>: 원신이 실행 중일 때만 켜집니다(기본값).</li>
+    <li><b>항상</b> / <b>끄기</b>: 원신 실행 여부와 관계없이 켜거나 끕니다.</li>
+  </ul>
+  <p class="note">원신의 화면 모드가 "전체 화면"이면 앱이 게임 위에 표시되지 않습니다. "전체 창(테두리 없음)" 또는 창 모드로 실행하십시오.</p>
+
+  <h2 id="backup">5. Google Drive 백업</h2>
+  <ul>
+    <li>패널 아래 <b>Drive 백업</b>에서 <b>Google 계정 연결</b>을 누르면 브라우저가 열립니다. 로그인한 뒤 허용하면 연결됩니다.</li>
+    <li>연결되어 있으면 앱을 닫을 때 변경된 내용이 있는 경우 자동으로 백업합니다. <b>지금 백업</b>으로 즉시 백업할 수도 있습니다.</li>
+    <li>백업에는 수집 기록, 항목 세트, 설정이 포함됩니다. 백업은 본인 Drive 안의 이 앱 전용 숨김 폴더에 저장되며, 앱은 Drive의 다른 파일을 볼 수 없습니다(<a href="privacy.html">개인정보처리방침</a>).</li>
+  </ul>
+  <h3>다른 PC로 옮기기</h3>
+  <ol>
+    <li>기존 PC에서 <b>지금 백업</b>을 누릅니다.</li>
+    <li>새 PC에 앱을 설치하고 같은 Google 계정을 연결합니다. 다른 PC의 백업이 있다는 안내가 표시되면 <b>불러오기</b>를 누릅니다. 나중에 <b>⋯</b> 메뉴의 <b>백업 불러오기</b>로 불러올 수도 있습니다.</li>
+  </ol>
+  <p class="warn">
+    백업은 동기화가 아니라 <b>한 벌을 저장해 두는 것</b>입니다. 백업을 불러오면 이 PC의 기록이 백업 내용으로 <b>모두 대체되며</b>, 두 PC의 기록을 합치지 않습니다.
+    두 PC를 번갈아 사용하신다면, PC를 바꿀 때마다 사용하던 PC에서 백업한 뒤 새 PC에서 불러오십시오.
+  </p>
+
+  <h2 id="update">6. 업데이트와 삭제</h2>
+  <ul>
+    <li><b>업데이트</b>: 새 설치 파일을 실행하면 기존 앱 위에 설치됩니다. 수집 기록과 설정은 그대로 유지됩니다. 현재 버전은 앱 왼쪽 패널 맨 아래(<code>v0.1.0</code>)나 Windows의 <b>설정 → 앱 → 설치된 앱</b>에서 확인할 수 있습니다.</li>
+    <li><b>삭제</b>: <b>설정 → 앱 → 설치된 앱</b>에서 <b>원신 둘기맵스</b>를 제거합니다. 수집 기록은 PC에 남아 있으므로 다시 설치하면 이어서 사용할 수 있습니다.</li>
+    <li>기록까지 완전히 지우려면 앱을 제거한 뒤 아래 두 폴더를 삭제하십시오. 미리 백업해 두면 나중에 복원할 수 있습니다.
+      <pre>%APPDATA%\com.pigeon.gimaps
+%LOCALAPPDATA%\com.pigeon.gimaps</pre>
+    </li>
+  </ul>
+
+  <h2 id="trouble">7. 문제 해결</h2>
+  <ul>
+    <li>지도나 위치가 표시되지 않으면 인터넷 연결을 확인한 뒤, 패널 아래 <b>데이터 받은 시각</b> 옆의 <b>새로고침</b>을 눌러 보십시오. 원본 사이트가 변경되어 정보를 받아 오지 못하는 경우일 수도 있습니다.</li>
+    <li>앱에 빨간 오류 상자가 표시되면 그 내용을 그대로 운영자에게 알려 주십시오.</li>
+    <li>앱의 기록 파일이 원인을 찾는 데 도움이 됩니다. 아래 경로의 파일을 운영자에게 직접 보내 주십시오.
+      <pre>%LOCALAPPDATA%\com.pigeon.gimaps\logs\pigeon-gi-maps.log</pre>
+    </li>
+  </ul>
+
+  <p class="note">
+    이 앱은 팬이 만든 비공식 도구로, HoYoverse 및 게임닷과 관계가 없습니다. 위치 정보의 출처는 게임닷 원신 맵스입니다.
+  </p>
+</main>
+</body>
+</html>
