@@ -33,7 +33,8 @@
   <h2>앱이 다루는 정보</h2>
   <table>
     <tr><th>정보</th><th>저장 위치</th><th>용도</th></tr>
-    <tr><td>수집 기록, 항목 세트, 앱 설정</td><td>회원의 PC (Windows AppData 폴더)</td><td>앱 기능 제공</td></tr>
+    <tr><td>수집 기록, 항목 세트, 루틴, 앱 설정</td><td>회원의 PC (Windows AppData 폴더)</td><td>앱 기능 제공</td></tr>
+    <tr><td>원본 사이트에서 받은 지도와 위치 정보, 앱 기록 파일</td><td>회원의 PC (Windows LocalAppData 폴더)</td><td>앱 기능 제공, 문제 확인</td></tr>
     <tr><td>위 정보의 백업 (선택)</td><td>회원 본인의 Google Drive 앱 데이터 폴더</td><td>다른 PC에서 불러오기, 복구</td></tr>
     <tr><td>Google 계정 이메일 주소 (선택)</td><td>회원의 PC</td><td>어떤 계정에 백업하는지 앱 화면에 표시</td></tr>
     <tr><td>Google 로그인 갱신 토큰 (선택)</td><td>회원의 PC (Windows 계정 단위로 암호화)</td><td>다시 로그인하지 않고 백업</td></tr>
@@ -64,11 +65,11 @@
     <li>앱 안의 <b>설정 → Drive 백업 → ⋯ → 연결 끊기</b>를 누르면 Google 접근 권한을 해제하고, PC에 저장된 토큰과 이메일을 지웁니다.</li>
     <li>Google 계정의 <a href="https://myaccount.google.com/connections">서드파티 연결</a>에서도 언제든 접근 권한을 해제할 수 있습니다.</li>
     <li>Drive에 남은 백업은 Google Drive 설정의 <b>앱 관리</b>에서 "숨겨진 앱 데이터 삭제"로 지울 수 있습니다.</li>
-    <li>PC의 기록은 앱을 지우거나 <code>%APPDATA%\com.pigeon.gimaps</code> 폴더를 지우면 사라집니다.</li>
+    <li>앱을 지워도 PC의 기록은 남아 있습니다. 모두 지우려면 앱을 지운 뒤 <code>%APPDATA%\com.pigeon.gimaps</code> 폴더와 <code>%LOCALAPPDATA%\com.pigeon.gimaps</code> 폴더를 지우십시오.</li>
   </ul>
 
   <h2>문의</h2>
-  <p>운영자에게 연락해 주세요: lywram@gmail.com</p>
+  <p>운영자에게 연락해 주십시오: lywram@gmail.com</p>
 
   <p><a href="index.html">← 원신 둘기맵스 홈</a></p>
 </main>
