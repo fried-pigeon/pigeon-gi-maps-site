@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>원신 둘기맵스 에이전트용 안내</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { --bg: #1d2129; --text: #e6e9ef; --muted: #9aa3b2; --accent: #4f8cff; --border: #323947; --code-bg: #272c36; --warn: #ffcf66; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Malgun Gothic', 'Segoe UI', system-ui, sans-serif; line-height: 1.75; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
+    h1 { font-size: 26px; margin: 0 0 4px; }
+    .sub { margin: 0; color: var(--muted); }
+    h2 { margin-top: 36px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    a { color: var(--accent); }
+    b { color: #fff; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 14px; word-break: break-all; }
+    pre { background: var(--code-bg); padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: 15px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--code-bg); }
+    .warn { border-left: 3px solid var(--warn); padding: 4px 12px; background: rgba(255, 207, 102, 0.06); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>에이전트용 안내</h1>
+  <p class="sub">원신 둘기맵스 · <a href="index.html">홈</a> · <a href="guide.html">사용 안내</a></p>
+
+  <p>이 문서는 회원의 PC에서 일하는 AI 에이전트(Claude Code, Codex 등)를 위한 안내입니다. 에이전트에게 이 페이지의 주소를 알려 주고 일을 맡기십시오. 예: "이 공략 글의 동선을 원신 둘기맵스 루틴으로 만들어 줘."</p>
+
+  <h2 id="tool">1. 명령줄 도구</h2>
+  <p>앱을 설치하면 앱 실행 파일 옆에 명령줄 도구가 함께 설치됩니다. PATH에는 추가되지 않으므로 전체 경로로 실행하십시오.</p>
+  <pre>"%LOCALAPPDATA%\pigeon-gi-maps\pigeon-gi-maps-cli.exe" --help</pre>
+  <ul>
+    <li>이 PC에 저장된 원본 데이터를 앱과 같은 방식으로 읽어 항목과 위치를 검색하고, 회원의 수집 기록과 루틴을 읽습니다. 저장되지 않은 위치 목록은 앱처럼 원본 사이트에서 받아 저장합니다.</li>
+    <li>회원의 데이터(수집 기록, 루틴, 설정)는 바꾸지 않습니다. 루틴은 앱의 가져오기 미리보기를 거쳐, 회원이 <b>가져오기</b>를 눌러야 추가됩니다.</li>
+    <li>결과는 표준 출력에 JSON 한 개로, 오류는 표준 오류에 JSON으로 나옵니다. 종료 코드는 0(성공), 1(데이터·네트워크·파일 오류), 2(명령이나 옵션 오류)입니다.</li>
+    <li>검색은 기계적으로 합니다. 이름·묶음·설명은 대소문자를 가리지 않는 부분 일치이며, 항목 키·분류·태그·지도 코드는 정확히 일치해야 합니다. 초성 검색이나 영문 자판 변환은 하지 않습니다.</li>
+    <li>목록은 <code>--limit</code>, <code>--offset</code>으로 나누어 받으며, <code>total</code>과 <code>next_offset</code>으로 남은 결과를 알 수 있습니다.</li>
+  </ul>
+
+  <h2 id="commands">2. 명령</h2>
+  <table>
+    <tr><th>명령</th><th>하는 일</th></tr>
+    <tr><td><code>maps</code></td><td>지도 코드와 이름</td></tr>
+    <tr><td><code>categories</code></td><td>항목 분류</td></tr>
+    <tr><td><code>items</code></td><td>항목 찾기. 항목 키는 <code>refId:refList</code> 형식입니다.</td></tr>
+    <tr><td><code>spots</code></td><td>고른 항목의 위치. 위치 id, 좌표, 태그, 세부 분류, 설명, 원본 묶음 이름, 재생성 시간, 회원의 수집 상태가 나옵니다. <code>--near X,Y --radius R</code>로 어느 지점 근처만 거리순으로 볼 수 있습니다.</td></tr>
+    <tr><td><code>landmarks</code></td><td>워프 포인트, 비경, 일곱신상의 위치. 공략 글이 "어느 워프 포인트에서 출발"이라고 설명할 때 기준점을 찾는 데 씁니다.</td></tr>
+    <tr><td><code>routines</code></td><td>회원의 루틴 목록. <code>--stops</code>를 붙이면 각 루틴을 루틴 파일 형식으로 함께 냅니다.</td></tr>
+    <tr><td><code>routine check FILE</code></td><td>루틴 파일이나 루틴 코드를 검사하고, 가져올 수 없는 위치를 순번과 함께 알립니다.</td></tr>
+    <tr><td><code>routine open FILE</code></td><td>루틴 파일을 앱에 넘깁니다. 앱이 꺼져 있으면 켭니다. 앱은 가져오기 미리보기를 띄웁니다.</td></tr>
+  </table>
+  <p>명령마다 옵션은 <code>help &lt;명령&gt;</code>으로 확인하십시오. 예: <code>pigeon-gi-maps-cli.exe help spots</code></p>
+
+  <h2 id="format">3. 루틴 파일</h2>
+  <p>확장자는 <code>.gimaps-routine</code>이고, 내용은 UTF-8 JSON입니다.</p>
+  <pre>{
+  "format": "gimaps-routine",
+  "version": 1,
+  "name": "몬드 보물상자 1",
+  "stops": [
+    { "map": "teyvat", "item": "1956:606eb73f49748", "spot": "위치 id" }
+  ]
+}</pre>
+  <ul>
+    <li><code>name</code>은 30자까지, <code>stops</code>는 1,000곳까지이며 방문할 순서대로 적습니다.</li>
+    <li><code>map</code>, <code>item</code>, <code>spot</code>은 <code>spots</code> 결과의 같은 이름의 값을 그대로 옮겨 적으십시오. 좌표는 적지 않습니다.</li>
+    <li>워프 포인트·비경·일곱신상과 지도 위의 글 표시는 수집할 수 없으므로 루틴에 넣을 수 없습니다(<code>collectible</code>이 <code>false</code>인 위치).</li>
+    <li>앱의 <b>코드 복사</b>로 만든 루틴 코드(<code>gimaps-routine1:</code>로 시작)도 <code>routine check</code>로 읽을 수 있습니다.</li>
+  </ul>
+
+  <h2 id="workflow">4. 공략 글을 루틴으로 옮기는 순서</h2>
+  <ol>
+    <li><code>items --name 보물상자</code>처럼 항목을 찾아 항목 키를 얻습니다.</li>
+    <li>공략 글의 출발점을 <code>landmarks --map teyvat --text 지명</code>으로 찾아 좌표를 얻습니다.</li>
+    <li><code>spots --item 항목키 --map teyvat --near X,Y --radius 300 --collected false</code>로 근처의 위치를 찾습니다. 설명(<code>content</code>)과 묶음 이름(<code>group</code>), 지하 여부(<code>underground</code>)를 공략 글과 맞춰 봅니다.</li>
+    <li>고른 위치를 순서대로 루틴 파일에 적습니다.</li>
+    <li><code>routine check 파일</code>을 실행해 <code>problems</code>가 비고 <code>valid</code>가 <code>true</code>가 될 때까지 고칩니다.</li>
+    <li><code>routine open 파일</code>로 앱에 넘기고, 회원에게 미리보기를 확인하고 <b>가져오기</b>를 누르도록 알립니다.</li>
+  </ol>
+  <div class="warn">
+    <p>공략 글이 위치를 글이나 그림으로만 설명하면 근처의 다른 위치를 고를 수 있습니다. 회원에게 가져온 뒤 편집 화면과 앱 지도(번호와 선)에서 동선을 확인하도록 꼭 알려 주십시오.</p>
+  </div>
+
+  <h2 id="dont">5. 앱 데이터 파일을 직접 고치지 마십시오</h2>
+  <p><code>%APPDATA%\com.pigeon.gimaps\user</code>의 JSON 파일(루틴, 수집 기록 등)을 직접 고치지 말고, 루틴 파일을 만들어 <code>routine open</code>으로 넘기십시오.</p>
+  <ul>
+    <li>켜져 있는 앱이 고친 파일을 자기 상태로 덮어쓰고, 닫을 때 그 상태를 Google Drive에 백업합니다.</li>
+    <li>형식이 조금만 어긋나도 앱이 문서 전체를 읽지 못할 수 있습니다.</li>
+    <li>앱의 되돌리기 기록이 남지 않아 회원이 되돌릴 수 없습니다.</li>
+  </ul>
+  <p>여러 위치를 한 번에 수집 완료로 표시하는 일은 이 도구로 하지 않습니다. 회원이 앱의 항목 줄에서 <b>모두 수집 완료</b>를 사용하십시오.</p>
+</main>
+</body>
+</html>
